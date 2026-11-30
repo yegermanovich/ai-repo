@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@import "@heroui/styles";
+@import 'tailwindcss';
+@import '@heroui/styles';
 
 /*
  * Безопасная глобальная часть (загружается и в standalone, и внутри хоста).

@@ -24,12 +24,22 @@ export function HouseScene() {
 
   return (
     <group position={[model.building.x, 0, model.building.z]}>
-      {foundationOpacity > 0 && <FoundationMesh model={model} opacity={foundationOpacity} />}
-      {floorSlabOpacity > 0 && <FloorSlabMesh model={model} opacity={floorSlabOpacity} />}
+      {foundationOpacity > 0 && (
+        <FoundationMesh model={model} opacity={foundationOpacity} />
+      )}
+      {floorSlabOpacity > 0 && (
+        <FloorSlabMesh model={model} opacity={floorSlabOpacity} />
+      )}
       {wallsOpacity > 0 && <WallsMesh model={model} opacity={wallsOpacity} />}
-      {interfloorOpacity > 0 && <InterfloorSlabMesh model={model} opacity={interfloorOpacity} />}
-      {rafterOpacity > 0 && <RafterSystemMesh model={model} opacity={rafterOpacity} />}
-      {roofOpacity > 0 && <RoofCoveringMesh model={model} opacity={roofOpacity} />}
+      {interfloorOpacity > 0 && (
+        <InterfloorSlabMesh model={model} opacity={interfloorOpacity} />
+      )}
+      {rafterOpacity > 0 && (
+        <RafterSystemMesh model={model} opacity={rafterOpacity} />
+      )}
+      {roofOpacity > 0 && (
+        <RoofCoveringMesh model={model} opacity={roofOpacity} />
+      )}
     </group>
   )
 }

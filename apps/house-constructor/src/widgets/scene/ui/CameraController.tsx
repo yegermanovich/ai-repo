@@ -1,9 +1,11 @@
-import { useEffect } from 'react'
+import type * as THREE from 'three'
+
 import { useThree } from '@react-three/fiber'
-import * as THREE from 'three'
+import { useEffect } from 'react'
+
+import type { ViewPreset } from '@/features/view'
 
 import { useAppSelector } from '@/app/hooks'
-import type { ViewPreset } from '@/features/view'
 
 interface OrbitControlsLike {
   target: THREE.Vector3
@@ -23,7 +25,9 @@ const PRESETS: Record<ViewPreset, [number, number, number]> = {
 export function CameraController() {
   const preset = useAppSelector((state) => state.view.preset)
   const resetNonce = useAppSelector((state) => state.view.resetNonce)
-  const controls = useThree((state) => state.controls) as unknown as OrbitControlsLike | null
+  const controls = useThree(
+    (state) => state.controls,
+  ) as unknown as OrbitControlsLike | null
   const camera = useThree((state) => state.camera)
   const invalidate = useThree((state) => state.invalidate)
 

@@ -10,6 +10,10 @@ export default {
     'node server/node_modules/eslint/bin/eslint.js --config server/eslint.config.mjs --fix',
     'node server/node_modules/prettier/bin/prettier.cjs --write --ignore-path .prettierignore',
   ],
+  'apps/house-constructor/**/*.{ts,tsx}': [
+    'node apps/house-constructor/node_modules/eslint/bin/eslint.js --config apps/house-constructor/eslint.config.mjs --fix',
+    'node apps/house-constructor/node_modules/prettier/bin/prettier.cjs --write --ignore-path apps/house-constructor/.prettierignore',
+  ],
   // Конфиги, стили и вёрстка в корне и в пакетах — только форматирование.
   // Markdown не трогаем, чтобы не переформатировать вручную свёрстанные таблицы.
   '**/*.{json,yml,yaml,css,html,cjs,mjs}': [

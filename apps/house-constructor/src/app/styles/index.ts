@@ -11,14 +11,14 @@
  * перебивать стили HeroUI из @layer components.
  */
 
-import globalCss from './global.css?inline'
-
 import builderPageCss from '@/pages/builder/ui/BuilderPage.css?inline'
-import toolbarCss from '@/widgets/toolbar/ui/Toolbar.css?inline'
 import layerPanelCss from '@/widgets/layer-panel/ui/LayerPanel.css?inline'
 import propertiesPanelCss from '@/widgets/properties-panel/ui/PropertiesPanel.css?inline'
-import viewportCss from '@/widgets/viewport/ui/Viewport.css?inline'
+import toolbarCss from '@/widgets/toolbar/ui/Toolbar.css?inline'
 import jumperMenuCss from '@/widgets/viewport/ui/JumperMenu.css?inline'
+import viewportCss from '@/widgets/viewport/ui/Viewport.css?inline'
+
+import globalCss from './global.css?inline'
 
 const STYLES = [
   globalCss,

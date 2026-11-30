@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 
 import type { BuildingDims } from '@/entities/building'
+
 import { createId } from '@/shared/lib/id'
 
 import type { BoxSpec, TriangleSpec } from '../types'
@@ -37,7 +38,10 @@ export function generateRoof(
     const mid = eave.clone().add(ridge).multiplyScalar(0.5)
     const dir = ridge.clone().sub(eave).normalize()
 
-    const quaternion = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir)
+    const quaternion = new THREE.Quaternion().setFromUnitVectors(
+      new THREE.Vector3(0, 1, 0),
+      dir,
+    )
     const euler = new THREE.Euler().setFromQuaternion(quaternion)
 
     slopes.push({

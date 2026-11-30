@@ -1,10 +1,16 @@
-import { useMemo } from 'react'
 import type { ThreeEvent } from '@react-three/fiber'
 
-import { useAppDispatch, useAppSelector } from '@/app/hooks'
-import { generateFoundationGeometry, openJumperMenu, selectJumper } from '@/entities/foundation'
-import { LAYER_DEFINITION_BY_TYPE } from '@/entities/layer'
+import { useMemo } from 'react'
+
 import type { BuildingModel } from '@/features/modeling'
+
+import { useAppDispatch, useAppSelector } from '@/app/hooks'
+import {
+  generateFoundationGeometry,
+  openJumperMenu,
+  selectJumper,
+} from '@/entities/foundation'
+import { LAYER_DEFINITION_BY_TYPE } from '@/entities/layer'
 
 import { Boxes } from '../Boxes'
 
@@ -18,7 +24,9 @@ const ACCENT = '#2563eb'
 export function FoundationMesh({ model, opacity }: LayerMeshProps) {
   const dispatch = useAppDispatch()
   const tool = useAppSelector((state) => state.tools.tool)
-  const selectedJumperId = useAppSelector((state) => state.foundation.selectedJumperId)
+  const selectedJumperId = useAppSelector(
+    (state) => state.foundation.selectedJumperId,
+  )
 
   const color = LAYER_DEFINITION_BY_TYPE.foundation.color
   const geometry = useMemo(
@@ -31,7 +39,14 @@ export function FoundationMesh({ model, opacity }: LayerMeshProps) {
         model.slabThickness,
         color,
       ),
-    [model.dims, model.params.foundation, model.jumpers, model.slabEnabled, model.slabThickness, color],
+    [
+      model.dims,
+      model.params.foundation,
+      model.jumpers,
+      model.slabEnabled,
+      model.slabThickness,
+      color,
+    ],
   )
 
   const jumperBoxes = useMemo(
@@ -60,7 +75,9 @@ export function FoundationMesh({ model, opacity }: LayerMeshProps) {
   return (
     <group>
       <Boxes boxes={geometry.strips} opacity={opacity} />
-      {geometry.slab ? <Boxes boxes={[geometry.slab]} opacity={opacity} /> : null}
+      {geometry.slab ? (
+        <Boxes boxes={[geometry.slab]} opacity={opacity} />
+      ) : null}
       <Boxes
         boxes={jumperBoxes}
         opacity={opacity}

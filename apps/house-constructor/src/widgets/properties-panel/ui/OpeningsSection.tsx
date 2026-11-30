@@ -1,13 +1,20 @@
-import { Button, Card, Label, ListBox, NumberField, Select } from '@heroui/react'
+import {
+  Button,
+  Card,
+  Label,
+  ListBox,
+  NumberField,
+  Select,
+} from '@heroui/react'
 
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { setActiveLayer, setVisible } from '@/entities/layer'
 import {
+  type OpeningType,
   removeOpening,
   selectOpening,
   updateOpening,
   WALL_LABELS,
-  type OpeningType,
   type WallIndex,
 } from '@/entities/opening'
 import { setTool, type ToolId } from '@/features/tools'
@@ -51,7 +58,12 @@ export function OpeningsSection() {
               value={selected.type}
               onChange={(key) => {
                 if (typeof key === 'string') {
-                  dispatch(updateOpening({ id: selected.id, patch: { type: key as OpeningType } }))
+                  dispatch(
+                    updateOpening({
+                      id: selected.id,
+                      patch: { type: key as OpeningType },
+                    }),
+                  )
                 }
               }}
               fullWidth
@@ -61,7 +73,9 @@ export function OpeningsSection() {
                 <Select.Value />
                 <Select.Indicator />
               </Select.Trigger>
-              <Select.Popover UNSTABLE_portalContainer={getPortalContainer() ?? undefined}>
+              <Select.Popover
+                UNSTABLE_portalContainer={getPortalContainer() ?? undefined}
+              >
                 <ListBox>
                   <ListBox.Item id="window" textValue="Окно">
                     Окно
@@ -94,10 +108,16 @@ export function OpeningsSection() {
                 <Select.Value />
                 <Select.Indicator />
               </Select.Trigger>
-              <Select.Popover UNSTABLE_portalContainer={getPortalContainer() ?? undefined}>
+              <Select.Popover
+                UNSTABLE_portalContainer={getPortalContainer() ?? undefined}
+              >
                 <ListBox>
                   {([0, 1, 2, 3] as const).map((wall) => (
-                    <ListBox.Item key={wall} id={String(wall)} textValue={WALL_LABELS[wall]}>
+                    <ListBox.Item
+                      key={wall}
+                      id={String(wall)}
+                      textValue={WALL_LABELS[wall]}
+                    >
                       {WALL_LABELS[wall]}
                       <ListBox.ItemIndicator />
                     </ListBox.Item>
@@ -110,7 +130,9 @@ export function OpeningsSection() {
               value={selected.position}
               onChange={(v) => {
                 if (typeof v === 'number') {
-                  dispatch(updateOpening({ id: selected.id, patch: { position: v } }))
+                  dispatch(
+                    updateOpening({ id: selected.id, patch: { position: v } }),
+                  )
                 }
               }}
               minValue={0}
@@ -130,7 +152,9 @@ export function OpeningsSection() {
               value={selected.width}
               onChange={(v) => {
                 if (typeof v === 'number') {
-                  dispatch(updateOpening({ id: selected.id, patch: { width: v } }))
+                  dispatch(
+                    updateOpening({ id: selected.id, patch: { width: v } }),
+                  )
                 }
               }}
               minValue={0.3}
@@ -150,7 +174,9 @@ export function OpeningsSection() {
               value={selected.height}
               onChange={(v) => {
                 if (typeof v === 'number') {
-                  dispatch(updateOpening({ id: selected.id, patch: { height: v } }))
+                  dispatch(
+                    updateOpening({ id: selected.id, patch: { height: v } }),
+                  )
                 }
               }}
               minValue={0.3}
@@ -171,7 +197,9 @@ export function OpeningsSection() {
                 value={selected.sill}
                 onChange={(v) => {
                   if (typeof v === 'number') {
-                    dispatch(updateOpening({ id: selected.id, patch: { sill: v } }))
+                    dispatch(
+                      updateOpening({ id: selected.id, patch: { sill: v } }),
+                    )
                   }
                 }}
                 minValue={0}
@@ -188,14 +216,17 @@ export function OpeningsSection() {
               </NumberField>
             ) : null}
 
-            <Button variant="danger" onPress={() => dispatch(removeOpening(selected.id))}>
+            <Button
+              variant="danger"
+              onPress={() => dispatch(removeOpening(selected.id))}
+            >
               Удалить проём
             </Button>
           </>
         ) : (
           <p className="properties-hint">
-            Проёмы не выбраны. Нажмите «+ Окно» или «+ Дверь» и кликните по стене, либо выберите
-            проём в 3D.
+            Проёмы не выбраны. Нажмите «+ Окно» или «+ Дверь» и кликните по
+            стене, либо выберите проём в 3D.
           </p>
         )}
 
@@ -216,7 +247,8 @@ export function OpeningsSection() {
                     {opening.type === 'window' ? 'Окно' : 'Дверь'}
                   </span>
                   <span className="opening-item__meta">
-                    {WALL_LABELS[opening.wall]} · {opening.position.toFixed(2)} м
+                    {WALL_LABELS[opening.wall]} · {opening.position.toFixed(2)}{' '}
+                    м
                   </span>
                 </Button>
                 <Button

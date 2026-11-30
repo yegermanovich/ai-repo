@@ -1,7 +1,8 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
-import { LAYER_DEFINITIONS, LAYER_DEFINITION_BY_TYPE } from './definitions'
 import type { LayerType } from './types'
+
+import { LAYER_DEFINITION_BY_TYPE, LAYER_DEFINITIONS } from './definitions'
 
 interface LayerState {
   activeLayer: LayerType
@@ -34,7 +35,10 @@ export const layerSlice = createSlice({
     setActiveLayer: (state, action: PayloadAction<LayerType>) => {
       state.activeLayer = action.payload
     },
-    setVisible: (state, action: PayloadAction<{ layer: LayerType; visible: boolean }>) => {
+    setVisible: (
+      state,
+      action: PayloadAction<{ layer: LayerType; visible: boolean }>,
+    ) => {
       state.visible[action.payload.layer] = action.payload.visible
     },
     toggleVisible: (state, action: PayloadAction<LayerType>) => {
@@ -44,10 +48,13 @@ export const layerSlice = createSlice({
       state,
       action: PayloadAction<{ layer: LayerType; key: string; value: number }>,
     ) => {
-      state.params[action.payload.layer][action.payload.key] = action.payload.value
+      state.params[action.payload.layer][action.payload.key] =
+        action.payload.value
     },
     resetLayer: (state, action: PayloadAction<LayerType>) => {
-      state.params[action.payload] = { ...LAYER_DEFINITION_BY_TYPE[action.payload].defaultParams }
+      state.params[action.payload] = {
+        ...LAYER_DEFINITION_BY_TYPE[action.payload].defaultParams,
+      }
     },
   },
 })

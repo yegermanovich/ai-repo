@@ -1,8 +1,9 @@
 import { ContactShadows } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 
-import { useAppSelector } from '@/app/hooks'
 import type { ToolId } from '@/features/tools'
+
+import { useAppSelector } from '@/app/hooks'
 import {
   CameraController,
   CoordinateSystem,
@@ -15,10 +16,12 @@ import {
 import { JumperMenu } from './JumperMenu'
 
 const TOOL_HINTS: Record<ToolId, string> = {
-  select: 'Клик по проёму или перемычке — выбрать. ЛКМ — вращение, колесо — масштаб, ПКМ — сдвиг.',
+  select:
+    'Клик по проёму или перемычке — выбрать. ЛКМ — вращение, колесо — масштаб, ПКМ — сдвиг.',
   addWindow: 'Кликните по стене, чтобы разместить окно.',
   addDoor: 'Кликните по стене, чтобы разместить дверь.',
-  drawFootprint: 'Протяните прямоугольник по земле, чтобы задать контур здания.',
+  drawFootprint:
+    'Протяните прямоугольник по земле, чтобы задать контур здания.',
 }
 
 export function Viewport() {
@@ -26,7 +29,11 @@ export function Viewport() {
 
   return (
     <div className="viewport">
-      <Canvas shadows frameloop="demand" camera={{ position: [14, 10, 14], fov: 45, near: 0.1, far: 800 }}>
+      <Canvas
+        shadows
+        frameloop="demand"
+        camera={{ position: [14, 10, 14], fov: 45, near: 0.1, far: 800 }}
+      >
         <color attach="background" args={['#e9edf1']} />
         <hemisphereLight args={['#ffffff', '#c8ced4', 1.15]} />
         <ambientLight intensity={0.35} />
@@ -48,7 +55,13 @@ export function Viewport() {
         <GroundPlane />
         <HouseScene />
         <FootprintDrawer />
-        <ContactShadows position={[0, 0, 0]} opacity={0.32} scale={120} blur={2.4} far={40} />
+        <ContactShadows
+          position={[0, 0, 0]}
+          opacity={0.32}
+          scale={120}
+          blur={2.4}
+          far={40}
+        />
 
         <CameraController />
         <ViewportControls />

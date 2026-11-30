@@ -26,7 +26,11 @@ export function wallLength(dims: BuildingDims, wall: WallIndex): number {
   return wall === 0 || wall === 2 ? dims.length : dims.width
 }
 
-export function wallFrame(dims: BuildingDims, wall: WallIndex, thickness: number): WallFrame {
+export function wallFrame(
+  dims: BuildingDims,
+  wall: WallIndex,
+  thickness: number,
+): WallFrame {
   const L = dims.length
   const W = dims.width
   const t = thickness

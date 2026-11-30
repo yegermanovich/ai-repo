@@ -3,7 +3,12 @@ import { Button, Tabs } from '@heroui/react'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { setActiveLayer, setVisible } from '@/entities/layer'
 import { setTool, type ToolId } from '@/features/tools'
-import { resetView, setPreset, VIEW_PRESETS, type ViewPreset } from '@/features/view'
+import {
+  resetView,
+  setPreset,
+  VIEW_PRESETS,
+  type ViewPreset,
+} from '@/features/view'
 
 const TOOL_OPTIONS: { value: ToolId; label: string }[] = [
   { value: 'select', label: 'Выбрать' },
@@ -38,7 +43,10 @@ export function Toolbar() {
 
   return (
     <div className="toolbar">
-      <Tabs selectedKey={tool} onSelectionChange={(key) => chooseTool(key as ToolId)}>
+      <Tabs
+        selectedKey={tool}
+        onSelectionChange={(key) => chooseTool(key as ToolId)}
+      >
         <Tabs.ListContainer>
           <Tabs.List aria-label="Инструменты">
             {TOOL_OPTIONS.map((option) => (

@@ -1,5 +1,6 @@
-import { useState } from 'react'
 import type { ThreeEvent } from '@react-three/fiber'
+
+import { useState } from 'react'
 
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { setFootprint } from '@/entities/building'
@@ -12,7 +13,9 @@ interface DragState {
 }
 
 function capturePointer(event: ThreeEvent<PointerEvent>) {
-  const target = event.target as unknown as { setPointerCapture?: (id: number) => void }
+  const target = event.target as unknown as {
+    setPointerCapture?: (id: number) => void
+  }
   target.setPointerCapture?.(event.pointerId)
 }
 
@@ -30,7 +33,10 @@ export function FootprintDrawer() {
     if (tool !== 'drawFootprint') return
     event.stopPropagation()
     capturePointer(event)
-    setDrag({ start: [event.point.x, event.point.z], current: [event.point.x, event.point.z] })
+    setDrag({
+      start: [event.point.x, event.point.z],
+      current: [event.point.x, event.point.z],
+    })
   }
 
   const onPointerMove = (event: ThreeEvent<PointerEvent>) => {
@@ -81,7 +87,12 @@ export function FootprintDrawer() {
       {preview ? (
         <mesh position={[preview.centerX, 0.05, preview.centerZ]}>
           <boxGeometry args={[preview.length, 0.02, preview.width]} />
-          <meshBasicMaterial color="#3b82f6" transparent opacity={0.45} depthWrite={false} />
+          <meshBasicMaterial
+            color="#3b82f6"
+            transparent
+            opacity={0.45}
+            depthWrite={false}
+          />
         </mesh>
       ) : null}
     </>

@@ -21,7 +21,10 @@ export function Triangles({ triangles, opacity = 1 }: TrianglesProps) {
           ...triangle.b,
           ...triangle.c,
         ])
-        geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3))
+        geometry.setAttribute(
+          'position',
+          new THREE.BufferAttribute(vertices, 3),
+        )
         geometry.setIndex([0, 1, 2])
         geometry.computeVertexNormals()
         return { id: triangle.id, geometry, color: triangle.color }

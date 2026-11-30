@@ -1,5 +1,6 @@
-import { useAppSelector } from '@/app/hooks'
 import type { LayerType } from '@/entities/layer'
+
+import { useAppSelector } from '@/app/hooks'
 
 export const GHOST_OPACITY = 0.3
 

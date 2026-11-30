@@ -1,8 +1,10 @@
 import type { BuildingDims } from '@/entities/building'
+import type { BoxSpec } from '@/entities/layer'
+
 import { createId } from '@/shared/lib/id'
 
-import type { BoxSpec } from '@/entities/layer'
 import type { Opening, OpeningType, WallIndex } from '../model/types'
+
 import { wallFrame, wallLength } from './walls'
 
 export interface OpeningVisual {
@@ -87,23 +89,43 @@ export function generateWalls(
       const right = opening.position + opening.width / 2
 
       if (left - cursor > 1e-6) {
-        boxes.push({ u: cursor + (left - cursor) / 2, y: height / 2, usize: left - cursor, ysize: height })
+        boxes.push({
+          u: cursor + (left - cursor) / 2,
+          y: height / 2,
+          usize: left - cursor,
+          ysize: height,
+        })
       }
 
       const sill = opening.type === 'door' ? 0 : opening.sill
       if (sill > 1e-6) {
-        boxes.push({ u: opening.position, y: sill / 2, usize: opening.width, ysize: sill })
+        boxes.push({
+          u: opening.position,
+          y: sill / 2,
+          usize: opening.width,
+          ysize: sill,
+        })
       }
 
       const top = sill + opening.height
       if (height - top > 1e-6) {
-        boxes.push({ u: opening.position, y: top + (height - top) / 2, usize: opening.width, ysize: height - top })
+        boxes.push({
+          u: opening.position,
+          y: top + (height - top) / 2,
+          usize: opening.width,
+          ysize: height - top,
+        })
       }
 
       cursor = right
     }
     if (length - cursor > 1e-6) {
-      boxes.push({ u: cursor + (length - cursor) / 2, y: height / 2, usize: length - cursor, ysize: height })
+      boxes.push({
+        u: cursor + (length - cursor) / 2,
+        y: height / 2,
+        usize: length - cursor,
+        ysize: height,
+      })
     }
 
     for (const box of boxes) {
@@ -128,7 +150,9 @@ export function generateWalls(
       const isWindow = opening.type === 'window'
       const color = isWindow ? WINDOW_COLOR : DOOR_COLOR
       const opacity = isWindow ? 0.6 : undefined
-      const visualThickness = isWindow ? Math.max(0.04, thickness * 0.8) : Math.max(0.08, thickness + 0.04)
+      const visualThickness = isWindow
+        ? Math.max(0.04, thickness * 0.8)
+        : Math.max(0.08, thickness + 0.04)
 
       visuals.push({
         openingId: opening.id,

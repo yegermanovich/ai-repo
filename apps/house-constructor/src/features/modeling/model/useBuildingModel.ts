@@ -1,10 +1,15 @@
 import { useMemo } from 'react'
 
-import { useAppSelector } from '@/app/hooks'
 import type { Building, BuildingDims } from '@/entities/building'
 import type { FoundationJumper } from '@/entities/foundation'
-import { computeElevations, type Elevations, type LayerType } from '@/entities/layer'
 import type { Opening } from '@/entities/opening'
+
+import { useAppSelector } from '@/app/hooks'
+import {
+  computeElevations,
+  type Elevations,
+  type LayerType,
+} from '@/entities/layer'
 
 export interface BuildingModel {
   building: Building
@@ -27,10 +32,15 @@ export function useBuildingModel(): BuildingModel {
   const openings = useAppSelector((state) => state.opening.openings)
   const jumpers = useAppSelector((state) => state.foundation.jumpers)
   const slabEnabled = useAppSelector((state) => state.foundation.slabEnabled)
-  const slabThickness = useAppSelector((state) => state.foundation.slabThickness)
+  const slabThickness = useAppSelector(
+    (state) => state.foundation.slabThickness,
+  )
 
   return useMemo(() => {
-    const dims: BuildingDims = { length: building.length, width: building.width }
+    const dims: BuildingDims = {
+      length: building.length,
+      width: building.width,
+    }
     return {
       building,
       dims,

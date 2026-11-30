@@ -1,16 +1,16 @@
 import { Button, Card, Label, NumberField, Switch } from '@heroui/react'
 
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
-import { setActiveLayer, setVisible } from '@/entities/layer'
 import {
   addJumper,
   computeConcreteVolume,
+  type JumperOrientation,
   removeJumper,
   selectJumper,
   setSlabEnabled,
   setSlabThickness,
-  type JumperOrientation,
 } from '@/entities/foundation'
+import { setActiveLayer, setVisible } from '@/entities/layer'
 
 /** Редактор фундамента: плитный фундамент, перемычки и объём бетона. */
 export function FoundationSection() {
@@ -19,9 +19,13 @@ export function FoundationSection() {
   const building = useAppSelector((state) => state.building)
   const params = useAppSelector((state) => state.layer.params.foundation)
   const jumpers = useAppSelector((state) => state.foundation.jumpers)
-  const selectedId = useAppSelector((state) => state.foundation.selectedJumperId)
+  const selectedId = useAppSelector(
+    (state) => state.foundation.selectedJumperId,
+  )
   const slabEnabled = useAppSelector((state) => state.foundation.slabEnabled)
-  const slabThickness = useAppSelector((state) => state.foundation.slabThickness)
+  const slabThickness = useAppSelector(
+    (state) => state.foundation.slabThickness,
+  )
 
   if (activeLayer !== 'foundation') return null
 
@@ -45,7 +49,11 @@ export function FoundationSection() {
         <Card.Title>Перемычки и плита</Card.Title>
       </Card.Header>
       <Card.Content className="flex flex-col gap-3">
-        <Switch isSelected={slabEnabled} onChange={(v) => dispatch(setSlabEnabled(v))} size="sm">
+        <Switch
+          isSelected={slabEnabled}
+          onChange={(v) => dispatch(setSlabEnabled(v))}
+          size="sm"
+        >
           <Switch.Content>
             <Switch.Control>
               <Switch.Thumb />
@@ -85,7 +93,9 @@ export function FoundationSection() {
           </Button>
         </div>
 
-        <p className="properties-hint">ПКМ по перемычке в 3D — настроить её положение и ширину.</p>
+        <p className="properties-hint">
+          ПКМ по перемычке в 3D — настроить её положение и ширину.
+        </p>
 
         {jumpers.length > 0 ? (
           <ul className="opening-list">
@@ -101,10 +111,13 @@ export function FoundationSection() {
                   onPress={() => dispatch(selectJumper(jumper.id))}
                 >
                   <span className="opening-item__kind">
-                    {jumper.orientation === 'along' ? 'Продольная' : 'Поперечная'}
+                    {jumper.orientation === 'along'
+                      ? 'Продольная'
+                      : 'Поперечная'}
                   </span>
                   <span className="opening-item__meta">
-                    поз. {jumper.position.toFixed(2)} м · {jumper.thickness.toFixed(2)} м
+                    поз. {jumper.position.toFixed(2)} м ·{' '}
+                    {jumper.thickness.toFixed(2)} м
                   </span>
                 </Button>
                 <Button

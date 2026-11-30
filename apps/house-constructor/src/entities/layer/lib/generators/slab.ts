@@ -1,4 +1,5 @@
 import type { BuildingDims } from '@/entities/building'
+
 import { createId } from '@/shared/lib/id'
 
 import type { BoxSpec } from '../types'

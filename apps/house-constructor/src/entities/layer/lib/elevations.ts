@@ -24,7 +24,10 @@ export function computeElevations(
 }
 
 /** Рабочая плоскость (отметка сетки) для каждого слоя. */
-export const LAYER_WORK_ELEVATION: Record<LayerType, (e: Elevations) => number> = {
+export const LAYER_WORK_ELEVATION: Record<
+  LayerType,
+  (e: Elevations) => number
+> = {
   foundation: () => 0,
   floorSlab: (e) => e.foundationTop,
   firstFloorWalls: (e) => e.floorTop,

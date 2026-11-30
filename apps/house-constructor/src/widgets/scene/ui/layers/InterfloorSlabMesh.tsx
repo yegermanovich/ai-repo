@@ -1,7 +1,8 @@
 import { useMemo } from 'react'
 
-import { generateSlab, LAYER_DEFINITION_BY_TYPE } from '@/entities/layer'
 import type { BuildingModel } from '@/features/modeling'
+
+import { generateSlab, LAYER_DEFINITION_BY_TYPE } from '@/entities/layer'
 
 import { Boxes } from '../Boxes'
 

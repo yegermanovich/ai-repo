@@ -1,5 +1,6 @@
 import type { BuildingDims } from '@/entities/building'
 import type { BoxSpec } from '@/entities/layer'
+
 import { createId } from '@/shared/lib/id'
 
 import type { FoundationJumper } from '../model/types'
@@ -41,10 +42,30 @@ export function generateFoundationGeometry(
   const insetX = L / 2 - t / 2
 
   const strips: BoxSpec[] = [
-    { id: createId('foundation-front'), position: [0, cy, inset], size: [L, total, t], color },
-    { id: createId('foundation-back'), position: [0, cy, -inset], size: [L, total, t], color },
-    { id: createId('foundation-right'), position: [insetX, cy, 0], size: [t, total, W], color },
-    { id: createId('foundation-left'), position: [-insetX, cy, 0], size: [t, total, W], color },
+    {
+      id: createId('foundation-front'),
+      position: [0, cy, inset],
+      size: [L, total, t],
+      color,
+    },
+    {
+      id: createId('foundation-back'),
+      position: [0, cy, -inset],
+      size: [L, total, t],
+      color,
+    },
+    {
+      id: createId('foundation-right'),
+      position: [insetX, cy, 0],
+      size: [t, total, W],
+      color,
+    },
+    {
+      id: createId('foundation-left'),
+      position: [-insetX, cy, 0],
+      size: [t, total, W],
+      color,
+    },
   ]
 
   const jumperBoxes: BoxSpec[] = jumpers.map((jumper) =>

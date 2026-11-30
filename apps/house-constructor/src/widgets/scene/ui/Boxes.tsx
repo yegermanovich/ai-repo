@@ -14,7 +14,13 @@ interface BoxesProps {
 /**
  * Рендерит набор боксов из чистой спецификации геометрии.
  */
-export function Boxes({ boxes, opacity = 1, onClick, onContextMenu, castShadow = true }: BoxesProps) {
+export function Boxes({
+  boxes,
+  opacity = 1,
+  onClick,
+  onContextMenu,
+  castShadow = true,
+}: BoxesProps) {
   return (
     <>
       {boxes.map((box) => {

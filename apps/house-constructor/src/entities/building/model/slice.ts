@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
-import { DEFAULT_BUILDING, type Building } from './types'
+import { type Building, DEFAULT_BUILDING } from './types'
 
 const initialState: Building = { ...DEFAULT_BUILDING }
 
@@ -20,7 +20,12 @@ export const buildingSlice = createSlice({
     },
     setFootprint: (
       state,
-      action: PayloadAction<{ length: number; width: number; x: number; z: number }>,
+      action: PayloadAction<{
+        length: number
+        width: number
+        x: number
+        z: number
+      }>,
     ) => {
       state.length = action.payload.length
       state.width = action.payload.width
@@ -31,5 +36,6 @@ export const buildingSlice = createSlice({
   },
 })
 
-export const { setLength, setWidth, setPosition, setFootprint, reset } = buildingSlice.actions
+export const { setLength, setWidth, setPosition, setFootprint, reset } =
+  buildingSlice.actions
 export const buildingReducer = buildingSlice.reducer

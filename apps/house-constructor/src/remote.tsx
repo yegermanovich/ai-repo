@@ -4,9 +4,8 @@ import { mountApp } from '@/app/mount'
  * Пропсы монтирования (расширяются по мере необходимости).
  * Пока пустые: конструктор самодостаточен и не требует данных от хоста.
  */
-export interface MountOptions {
-  // например: token, apiBaseUrl, themeMode — если появится интеграция с API
-}
+export type MountOptions = Record<string, never>
+// например: token, apiBaseUrl, themeMode — если появится интеграция с API
 
 /**
  * Точка входа remote-приложения для хоста (Module Federation).
@@ -19,6 +18,9 @@ export interface MountOptions {
  *
  * Возвращает функцию размонтирования, которую хост вызывает при уходе с вкладки.
  */
-export function mount(container: HTMLElement, _options?: MountOptions): () => void {
+export function mount(
+  container: HTMLElement,
+  _options?: MountOptions,
+): () => void {
   return mountApp(container)
 }

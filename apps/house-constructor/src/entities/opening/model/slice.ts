@@ -30,13 +30,22 @@ export const openingSlice = createSlice({
       },
       prepare(wall: WallIndex, position: number, type: OpeningType) {
         const dims = DEFAULT_OPENING_DIMS[type]
-        const opening: Opening = { id: createId(type), type, wall, position, ...dims }
+        const opening: Opening = {
+          id: createId(type),
+          type,
+          wall,
+          position,
+          ...dims,
+        }
         return { payload: opening }
       },
     },
     updateOpening: (
       state,
-      action: PayloadAction<{ id: string; patch: Partial<Omit<Opening, 'id'>> }>,
+      action: PayloadAction<{
+        id: string
+        patch: Partial<Omit<Opening, 'id'>>
+      }>,
     ) => {
       const { id, patch } = action.payload
       const opening = state.openings.find((item) => item.id === id)
@@ -53,5 +62,6 @@ export const openingSlice = createSlice({
   },
 })
 
-export const { addOpening, updateOpening, removeOpening, selectOpening } = openingSlice.actions
+export const { addOpening, updateOpening, removeOpening, selectOpening } =
+  openingSlice.actions
 export const openingReducer = openingSlice.reducer

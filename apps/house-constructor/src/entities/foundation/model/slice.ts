@@ -51,7 +51,10 @@ export const foundationSlice = createSlice({
     },
     updateJumper: (
       state,
-      action: PayloadAction<{ id: string; patch: Partial<Omit<FoundationJumper, 'id'>> }>,
+      action: PayloadAction<{
+        id: string
+        patch: Partial<Omit<FoundationJumper, 'id'>>
+      }>,
     ) => {
       const { id, patch } = action.payload
       const jumper = state.jumpers.find((item) => item.id === id)

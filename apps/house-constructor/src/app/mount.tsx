@@ -27,7 +27,8 @@ enableShadowDOM()
 export function mountApp(container: HTMLElement): () => void {
   // Переиспользуем уже существующий shadow root (например, при повторном
   // монтировании в StrictMode) и очищаем его содержимое.
-  const shadow = container.shadowRoot ?? container.attachShadow({ mode: 'open' })
+  const shadow =
+    container.shadowRoot ?? container.attachShadow({ mode: 'open' })
   shadow.replaceChildren()
 
   injectStyles(shadow)

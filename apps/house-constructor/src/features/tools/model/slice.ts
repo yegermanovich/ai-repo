@@ -1,6 +1,11 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
-export const TOOL_IDS = ['select', 'addWindow', 'addDoor', 'drawFootprint'] as const
+export const TOOL_IDS = [
+  'select',
+  'addWindow',
+  'addDoor',
+  'drawFootprint',
+] as const
 export type ToolId = (typeof TOOL_IDS)[number]
 
 interface ToolsState {

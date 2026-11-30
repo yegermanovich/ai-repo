@@ -1,0 +1,8 @@
+# Зависимости и сборка
+node_modules
+dist
+build
+
+# Lock-файлы и служебное
+package-lock.json
+*.tsbuildinfo

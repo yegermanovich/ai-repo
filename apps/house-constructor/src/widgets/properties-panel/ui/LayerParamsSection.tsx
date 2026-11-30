@@ -1,7 +1,11 @@
 import { Button, Card, Label, NumberField } from '@heroui/react'
 
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
-import { LAYER_DEFINITION_BY_TYPE, resetLayer, setParam } from '@/entities/layer'
+import {
+  LAYER_DEFINITION_BY_TYPE,
+  resetLayer,
+  setParam,
+} from '@/entities/layer'
 
 /** Параметры активного слоя (генерируются из описания слоя). */
 export function LayerParamsSection() {
@@ -15,7 +19,11 @@ export function LayerParamsSection() {
     <Card variant="transparent">
       <Card.Header className="justify-between">
         <Card.Title>Слой: {definition.label}</Card.Title>
-        <Button variant="ghost" size="sm" onPress={() => dispatch(resetLayer(activeLayer))}>
+        <Button
+          variant="ghost"
+          size="sm"
+          onPress={() => dispatch(resetLayer(activeLayer))}
+        >
           Сброс
         </Button>
       </Card.Header>
@@ -25,7 +33,10 @@ export function LayerParamsSection() {
             key={param.key}
             value={params[param.key]}
             onChange={(v) => {
-              if (typeof v === 'number') dispatch(setParam({ layer: activeLayer, key: param.key, value: v }))
+              if (typeof v === 'number')
+                dispatch(
+                  setParam({ layer: activeLayer, key: param.key, value: v }),
+                )
             }}
             minValue={param.min}
             maxValue={param.max}

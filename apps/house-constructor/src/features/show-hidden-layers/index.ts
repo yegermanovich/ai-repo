@@ -1,2 +1,2 @@
-export { setEnabled, toggle, showHiddenReducer } from './model/slice'
-export { useLayerOpacity, GHOST_OPACITY } from './lib/useLayerOpacity'
+export { setEnabled, showHiddenReducer, toggle } from './model/slice'
+export { GHOST_OPACITY, useLayerOpacity } from './lib/useLayerOpacity'

@@ -1,10 +1,11 @@
 import type { BuildingDims } from '@/entities/building'
+
 import {
   DEFAULT_OPENING_DIMS,
-  wallLength,
-  worldToWallLocal,
   type OpeningType,
   type WallIndex,
+  wallLength,
+  worldToWallLocal,
 } from '@/entities/opening'
 import { clamp } from '@/shared/lib/math'
 

@@ -1,15 +1,19 @@
 export {
   addJumper,
-  updateJumper,
+  closeJumperMenu,
+  foundationReducer,
+  openJumperMenu,
   removeJumper,
   selectJumper,
   setSlabEnabled,
   setSlabThickness,
-  openJumperMenu,
-  closeJumperMenu,
-  foundationReducer,
+  updateJumper,
 } from './model/slice'
-export { JUMPER_ORIENTATIONS, JUMPER_ORIENTATION_LABELS, DEFAULT_SLAB_THICKNESS } from './model/types'
+export {
+  DEFAULT_SLAB_THICKNESS,
+  JUMPER_ORIENTATION_LABELS,
+  JUMPER_ORIENTATIONS,
+} from './model/types'
 export type { FoundationJumper, JumperOrientation } from './model/types'
 export { generateFoundationGeometry } from './lib/geometry'
 export type { FoundationGeometry } from './lib/geometry'

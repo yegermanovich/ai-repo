@@ -5,9 +5,18 @@
  */
 export function GroundPlane() {
   return (
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} raycast={() => null}>
+    <mesh
+      rotation={[-Math.PI / 2, 0, 0]}
+      position={[0, -0.02, 0]}
+      raycast={() => null}
+    >
       <planeGeometry args={[400, 400]} />
-      <meshBasicMaterial color="#22c55e" transparent opacity={0.2} depthWrite={false} />
+      <meshBasicMaterial
+        color="#22c55e"
+        transparent
+        opacity={0.2}
+        depthWrite={false}
+      />
     </mesh>
   )
 }

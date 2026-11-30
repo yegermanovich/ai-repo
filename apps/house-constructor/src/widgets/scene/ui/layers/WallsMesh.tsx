@@ -1,11 +1,19 @@
-import { useMemo } from 'react'
 import type { ThreeEvent } from '@react-three/fiber'
+
+import { useMemo } from 'react'
+
+import type { BuildingModel } from '@/features/modeling'
 
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { LAYER_DEFINITION_BY_TYPE } from '@/entities/layer'
-import { addOpening, generateWalls, selectOpening, wallFrame, type WallIndex } from '@/entities/opening'
+import {
+  addOpening,
+  generateWalls,
+  selectOpening,
+  wallFrame,
+  type WallIndex,
+} from '@/entities/opening'
 import { resolvePlacement } from '@/features/add-opening'
-import type { BuildingModel } from '@/features/modeling'
 
 import { Boxes } from '../Boxes'
 
@@ -28,7 +36,13 @@ export function WallsMesh({ model, opacity }: WallsMeshProps) {
         model.elevations.floorTop,
         color,
       ),
-    [model.dims, model.params.firstFloorWalls, model.openings, model.elevations.floorTop, color],
+    [
+      model.dims,
+      model.params.firstFloorWalls,
+      model.openings,
+      model.elevations.floorTop,
+      color,
+    ],
   )
 
   const isPlacement = tool === 'addWindow' || tool === 'addDoor'
